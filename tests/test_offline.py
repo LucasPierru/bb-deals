@@ -17,7 +17,13 @@ import bb_deals as b  # noqa: E402
 import dashboard  # noqa: E402
 
 cfg = yaml.safe_load(Path("watchlist.yaml").read_text(encoding="utf-8"))
-cfg["watches"] = [w for w in cfg["watches"] if w["name"] in ("MacBook Air M-series", "PS5")]
+# Fixed test watches (independent of whatever is in your real watchlist).
+cfg["watches"] = [
+    {"name": "MacBook Air M-series", "query": "macbook air", "min_price": 500,
+     "must_include": ["macbook air"], "exclude": ["case"], "resale_value": 900},
+    {"name": "PS5", "query": "playstation 5 console", "min_price": 350,
+     "include_any": ["console"], "exclude": ["controller"], "resale_value": 550},
+]
 FAKE = {
  "macbook air": {"products": [
    {"sku": "1", "name": "Apple MacBook Air 13\" M4 16GB 256GB", "salePrice": 1299.99, "regularPrice": 1399.99, "productUrl": "/en-ca/product/1"},

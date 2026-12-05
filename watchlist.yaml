@@ -27,17 +27,31 @@ settings:
 #   resale_value     what YOU think it resells for used → enables profit alerts
 #   alert_below      always alert under this price
 #
-# ⚠️ The resale_value numbers below are placeholders. Check recent SOLD
-#    listings on Marketplace/eBay and set your own before trusting profit alerts.
+# resale_value = a CONSERVATIVE quick private sale in CAD (FB Marketplace /
+# Kijiji, Dec 2026), for the CHEAPEST config each watch matches. Pricier configs
+# resell for more, so cheap ones never cause false alerts; you may miss some
+# pricey ones (the % discount and price-error triggers still catch those).
+# Re-check sold listings every few months: used prices move.
 # ---------------------------------------------------------------------------
 watches:
-  - name: MacBook Air M-series
-    query: macbook air
+  # ---- MacBooks (one resale value per chip; base config = lowest value) ----
+  - name: MacBook Air M5
+    query: macbook air m5
     category_id: "20352"     # Laptops & MacBooks
+    pages: 1
     min_price: 500
-    must_include: [macbook air]
+    must_include: [macbook air, m5]
     exclude: [case, sleeve, cover, skin, protector]
-    resale_value: 900
+    resale_value: 1150       # 13" 16GB/512GB (new $1,590)
+
+  - name: MacBook Air M4
+    query: macbook air m4
+    category_id: "20352"
+    pages: 1
+    min_price: 500
+    must_include: [macbook air, m4]
+    exclude: [case, sleeve, cover, skin, protector]
+    resale_value: 950        # 13" 16GB/256GB
 
   - name: MacBook Pro
     query: macbook pro
@@ -45,43 +59,87 @@ watches:
     min_price: 900
     must_include: [macbook pro]
     exclude: [case, sleeve, cover, skin, protector]
-    resale_value: 1700
+    resale_value: 1500       # cheapest listed: 14" M4 16GB/512GB (new $2,100)
 
-  - name: RTX 50-series GPUs
-    query: geforce rtx 50
+  # ---- NVIDIA: one watch per model. Values sit just under Founders Edition
+  # MSRP math so an FE listed at MSRP (often out of stock) doesn't alert weekly.
+  - name: RTX 5070
+    query: rtx 5070
+    pages: 1
     min_price: 300
-    include_any: ["5070", "5080", "5090"]
-    exclude: [laptop, desktop, gaming pc, cable, bracket]
-    resale_value: 900          # very model-dependent — split into one watch per model if serious
+    must_include: ["5070"]
+    exclude: ["5070 ti", laptop, desktop, gaming pc, cable, bracket]
+    resale_value: 750
 
-  - name: Radeon RX 9000 GPUs
+  - name: RTX 5070 Ti
+    query: rtx 5070 ti
+    pages: 1
+    min_price: 400
+    must_include: ["5070 ti"]
+    exclude: [laptop, desktop, gaming pc, cable, bracket]
+    resale_value: 1250
+
+  - name: RTX 5080
+    query: rtx 5080
+    pages: 1
+    min_price: 600
+    must_include: ["5080"]
+    exclude: [laptop, desktop, gaming pc, cable, bracket]
+    resale_value: 1800
+
+  - name: RTX 5090
+    query: rtx 5090
+    pages: 1
+    min_price: 1000
+    must_include: ["5090"]
+    exclude: [laptop, desktop, gaming pc, cable, bracket]
+    resale_value: 3450       # real used asks are far higher; FE is $2,900 new
+
+  - name: Radeon RX 9070 / 9070 XT
     query: radeon rx 9070
     min_price: 300
+    must_include: ["9070"]
     exclude: [laptop, desktop, gaming pc]
-    min_discount_pct: 30
+    min_discount_pct: 30     # no resale value: % discount and price errors only
 
-  - name: PS5
-    query: playstation 5 console
-    min_price: 350
-    include_any: [console]
+  # ---- Consoles ----
+  - name: PS5 Pro
+    query: playstation 5 pro console
+    pages: 1
+    min_price: 500
+    must_include: [pro, console]
     exclude: [controller, headset, game, charging, stand, skin, cover]
-    resale_value: 550
+    resale_value: 900        # new $1,100
+
+  - name: PS5 Slim
+    query: playstation 5 slim console
+    pages: 1
+    min_price: 350
+    must_include: [playstation 5, console]
+    exclude: [pro, controller, headset, game, charging, stand, skin, cover]
+    resale_value: 520        # Digital Edition (new $750)
 
   - name: Nintendo Switch 2
     query: nintendo switch 2 console
+    pages: 1
     min_price: 300
-    include_any: [console]
+    must_include: [switch 2, console]
     exclude: [case, controller, game, screen protector, dock]
-    resale_value: 520
+    resale_value: 500        # new $680
 
   - name: Xbox Series X
     query: xbox series x console
+    pages: 1
     min_price: 300
-    include_any: [console]
+    must_include: [series x, console]
     exclude: [controller, headset, game, drive]
+    resale_value: 600        # new $1,000
 
+  # ---- Monitors: Best Buy's "regular" prices here are inflated, so Samsung
+  # sits at ~40% off permanently. 50% filters that out.
   - name: OLED / high-end monitors
     query: oled gaming monitor
     min_price: 400
+    must_include: [monitor]
     exclude: [mount, arm, cable, stand]
-    min_discount_pct: 40
+    min_discount_pct: 50
