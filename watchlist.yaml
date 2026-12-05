@@ -1,0 +1,87 @@
+# ---------------------------------------------------------------------------
+# Global settings (any of these can be overridden per watch)
+# ---------------------------------------------------------------------------
+settings:
+  region: QC              # province for pricing/availability
+  lang: en-CA
+  pages: 2                # result pages per search (48 items each)
+  page_size: 48
+  min_discount_pct: 35    # alert when this far below the reference price
+  glitch_drop_pct: 50     # alert ALWAYS when price crashes this much vs its own history
+  purchase_tax_pct: 14.975  # GST+QST paid when you buy
+  sell_fee_pct: 0         # 0 for FB Marketplace/Kijiji; ~13 for eBay
+  other_costs: 0          # gas, shipping, etc. per flip
+  min_profit: 150         # alert when est. profit >= this (needs resale_value)
+
+# ---------------------------------------------------------------------------
+# What to watch.
+#   query            search text sent to bestbuy.ca
+#   category_id      optional, number at the end of a bestbuy.ca category URL
+#   min_price        skip anything cheaper (filters out cases/cables/adapters)
+#   max_price        hard cap
+#   must_include     every word must be in the name
+#   include_any      at least one of these must be in the name
+#   exclude          drop if any appear in the name
+#   include_open_box (default true) — also searches "open box <query>"
+#   include_refurbished (default false), include_marketplace (default false)
+#   resale_value     what YOU think it resells for used → enables profit alerts
+#   alert_below      always alert under this price
+#
+# ⚠️ The resale_value numbers below are placeholders. Check recent SOLD
+#    listings on Marketplace/eBay and set your own before trusting profit alerts.
+# ---------------------------------------------------------------------------
+watches:
+  - name: MacBook Air M-series
+    query: macbook air
+    category_id: "20352"     # Laptops & MacBooks
+    min_price: 500
+    must_include: [macbook air]
+    exclude: [case, sleeve, cover, skin, protector]
+    resale_value: 900
+
+  - name: MacBook Pro
+    query: macbook pro
+    category_id: "20352"
+    min_price: 900
+    must_include: [macbook pro]
+    exclude: [case, sleeve, cover, skin, protector]
+    resale_value: 1700
+
+  - name: RTX 50-series GPUs
+    query: geforce rtx 50
+    min_price: 300
+    include_any: ["5070", "5080", "5090"]
+    exclude: [laptop, desktop, gaming pc, cable, bracket]
+    resale_value: 900          # very model-dependent — split into one watch per model if serious
+
+  - name: Radeon RX 9000 GPUs
+    query: radeon rx 9070
+    min_price: 300
+    exclude: [laptop, desktop, gaming pc]
+    min_discount_pct: 30
+
+  - name: PS5
+    query: playstation 5 console
+    min_price: 350
+    include_any: [console]
+    exclude: [controller, headset, game, charging, stand, skin, cover]
+    resale_value: 550
+
+  - name: Nintendo Switch 2
+    query: nintendo switch 2 console
+    min_price: 300
+    include_any: [console]
+    exclude: [case, controller, game, screen protector, dock]
+    resale_value: 520
+
+  - name: Xbox Series X
+    query: xbox series x console
+    min_price: 300
+    include_any: [console]
+    exclude: [controller, headset, game, drive]
+
+  - name: OLED / high-end monitors
+    query: oled gaming monitor
+    min_price: 400
+    exclude: [mount, arm, cable, stand]
+    min_discount_pct: 40
